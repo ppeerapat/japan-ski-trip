@@ -680,9 +680,9 @@ const STAYS = {
   "Hotel Vischio Toyama by Granvia": { price:1719.48, nights:1, meals:null,
     ci:"15:00", co:"10:00", assumed:true,
     link:null, q:"Hotel Vischio Toyama by Granvia" },
-  "Ocean View House, Asahi": { price:2000.00, nights:2, meals:null,
-    ci:"16:00", co:"10:00", assumed:true,
-    link:"https://www.airbnb.com/rooms/1334443653214454778",
+  "Asahi House": { price:1870.08, nights:2, meals:null,
+    ci:"15:00", co:"10:00", assumed:true,
+    link:"https://www.airbnb.com/l/MDbCLiSf",
     q:"Asahi Toyama" },
   // NOTE: this link was a duplicate of Ocean View House in the previous draft.
   // Replace with the real Myōkō listing URL.
@@ -771,31 +771,33 @@ const DAYS = [
 },
 {
   num:"04", date:"1 Mar · Mon", title:"The coast day: Amaharashi to Asahi", temp:{hi:9, lo:0},
-  stay:"Ocean View House, Asahi", route:["kansui","amah","himi","glass","asahi"],
-  heavy:true,
+  stay:"Asahi House", route:["vis","amah","glass","asahi"], ciBefore:"Arrive in Asahi",
   stops:[
-    { t:"09:00", n:"Amaharashi Coast", p:"Pine-lined shore with the Tateyama range standing across the bay — on a clear day.", m:"amah",
+    { t:"08:00", n:"Breakfast", meal:true, p:"Sushi buffet at Hotel Vischio." },
+    { t:"10:00", n:"Drive to Amaharashi Coast", p:"About 45 minutes." },
+    { t:"11:00", n:"Amaharashi Coast", p:"Pine-lined shore with the Tateyama range standing across the bay, on a clear day. Viewpoint stop.", m:"amah",
       imgs:[{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Tateyama_Mountains_and_Onna-iwa_viewed_from_Amaharashi_Coast_20190309134344.jpg?width=700",cap:"Snow-capped Tateyama range from Amaharashi Coast, March"}] },
-    { t:"12:00", n:"Himi Banya-gai", p:"Fish market and food hall on Toyama Bay. Free foot-bath outside.", m:"himi",
-      imgs:[{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Himi_port.jpg?width=700",cap:"Himi fishing port"}] },
-    { t:"12:30", n:"Lunch", meal:true, p:"Kaisen-don at the market, or hotaruika firefly squid if the season has started." },
-    { t:"14:30", n:"Toyama Glass Art Museum", p:"Contemporary glass inside a Kengo Kuma building shared with the city library.", m:"glass",
+    { t:"13:00", n:"Lunch and free time", meal:true, p:"Lunch on the coast, then time to wander." },
+    { t:"14:30", n:"Drive to Toyama city", p:"About 45 minutes. Free time in the city." },
+    { t:"16:00", n:"Toyama Glass Art Museum", p:"Contemporary glass inside a Kengo Kuma building shared with the city library. Open until 18:00; last entry 17:30.", m:"glass",
       imgs:[{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Toyama_Glass_Art_Museum_Entrance_2017.JPG?width=700",cap:"Toyama Glass Art Museum"},
         {src:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8uz4MY7f-6Jbw9y--LfragbYVlPZ-9-KNlIY6sbDm-BDc1vU2Y_c0XsJI&s=10",cap:"Toyama Glass Art Museum"},
         {src:"https://images.adsttc.com/media/images/5b7e/161a/f197/cc22/fe00/01f9/newsletter/_WEI3892.jpg?1534989795",cap:"Toyama Glass Art Museum interior"},
         {src:"https://svcstrg.cld.navitime.jp/travelguide/p16010008/p16010008_01.jpg",cap:"Toyama Glass Art Museum"}] },
-    { t:"17:00", n:"East to Asahi", p:"Settle in for two nights on the coast. Sunset is around 17:45 — the tail of this drive is in the dark.", m:"asahi" },
-    { t:"19:00", n:"Dinner", meal:true, p:"Grilled fish or a nabe hot pot in Asahi." }
+    { t:"18:00", n:"Drive to Asahi", p:"About 1.5 hours. Sunset is around 17:45, so the drive is in the dark." },
+    { t:"19:30", n:"Arrive in Asahi", p:"Check in at Asahi House.", m:"asahi" },
+    { t:"20:30", n:"Dinner", meal:true, p:"Cook at the house or eat out." }
   ],
   opt:[
     { n:"Toyama Castle", p:"Reconstructed keep in the old castle park, five minutes from the glass museum. Easy to add if you're running ahead.", m:"tcas",
       imgs:[{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Toyama_Castle.jpg?width=500",cap:"Toyama Castle"}] },
-    { n:"Southern Noto Peninsula loop", p:"Adds roughly two hours of coastal driving. Only works if you skip Toyama city entirely." }
+    { n:"Himi Banya-gai", p:"Fish market and food hall on Toyama Bay. Free foot-bath outside.", m:"himi",
+      imgs:[{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Himi_port.jpg?width=700",cap:"Himi fishing port"}] }
   ]
 },
 {
   num:"05", date:"2 Mar · Tue", title:"Ski day: Itoigawa Seaside Valley", temp:{hi:7, lo:-1},
-  stay:"Ocean View House, Asahi", route:["asahi","ssv","asahi"],
+  stay:"Asahi House", route:["asahi","ssv","asahi"],
   stops:[
     { t:"09:00", n:"Itoigawa Seaside Valley", p:"A small local hill with a single long lift, reliable powder, and the Sea of Japan below you on a clear run.", m:"ssv",
       imgs:[{src:"https://www.yukiguni-journey.jp/wp-content/uploads/2021/12/01.jpg",cap:"Itoigawa Seaside Valley"}] },
