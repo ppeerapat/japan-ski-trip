@@ -684,11 +684,9 @@ const STAYS = {
     ci:"15:00", co:"10:00", assumed:true,
     link:"https://www.airbnb.com/l/MDbCLiSf",
     q:"Asahi Toyama" },
-  // NOTE: this link was a duplicate of Ocean View House in the previous draft.
-  // Replace with the real Myōkō listing URL.
-  "170㎡ Myōkō House": { price:4625.00, nights:3, meals:null,
-    ci:"16:00", co:"10:00", assumed:true,
-    link:null, q:"Akakura Onsen Myoko" },
+  "170㎡ Myōkō House": { price:2464.98, nights:2, meals:null,
+    ci:"15:00", co:"10:00", assumed:true,
+    link:"https://www.airbnb.com/l/j3TyuFVd", q:"Akakura Onsen Myoko" },
   "Kawagoe Koedo Stay": { price:1500.00, nights:1, meals:null,
     ci:"16:00", co:"11:00", assumed:true,
     link:"https://www.airbnb.com/rooms/45960137", pkey:"kawagoe", q:"Kawagoe Koedo Airbnb" }
@@ -816,21 +814,25 @@ const DAYS = [
 },
 {
   num:"06", date:"3 Mar · Wed", title:"Along the coast, then up to Myōkō", temp:{hi:6, lo:-3},
-  stay:"170㎡ Myōkō House", route:["asahi","umi","akak"],
+  stay:"170㎡ Myōkō House", route:["asahi","umi","akak"], ciBefore:"Arrive at the Myōkō house",
   stops:[
-    { t:"09:00", n:"Leave Asahi", p:"Coastal road east toward Jōetsu." },
-    { t:"10:00", n:"Jōetsu Aquarium Umigatari", p:"Sea-of-Japan aquarium with a dolphin pool that looks straight out at the actual sea.", m:"umi",
+    { t:"08:00", n:"Breakfast", meal:true, p:"At Asahi House, then pack up and check out." },
+    { t:"09:00", n:"Drive Asahi to Jōetsu Aquarium", p:"Coastal road east toward Jōetsu. About 1.5 hours." },
+    { t:"10:30", n:"Jōetsu Aquarium Umigatari", p:"Sea-of-Japan aquarium with a dolphin pool that looks straight out at the actual sea. Opens at 10:00.", m:"umi",
       imgs:[{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Joetsu_Aquarium_Umigatari.jpg?width=700",cap:"Jōetsu Aquarium Umigatari"},
         {src:"https://enjoyniigata.com/image/rendering/attraction_image/227091/keep/1200?v=fe0f5c115180d8eb3c388b3c9865df9686ac78d4",cap:"Jōetsu Aquarium Umigatari"},
         {src:"https://dynamic-media-cdn.tripadvisor.com/media/photo-o/13/cc/92/8f/caption.jpg?w=1200&h=1200&s=1",cap:"Jōetsu Aquarium Umigatari"},
         {src:"https://www.umigatari.jp/image/202412en_07.jpg",cap:"Jōetsu Aquarium Umigatari"},
         {src:"https://www.umigatari.jp/image/202412en_03.jpg",cap:"Jōetsu Aquarium Umigatari"}] },
-    { t:"12:30", n:"Lunch", meal:true, p:"Jōetsu seafood, or local soba on the way out of town." },
-    { t:"13:30", n:"Climb to Myōkō", p:"Off the coast and into the mountains for three nights.", m:"akak",
+    { t:"13:00", n:"Lunch near the aquarium", meal:true, p:"Jōetsu seafood, or local soba." },
+    { t:"14:00", n:"Drive to Myōkō", p:"About 1 hour. Off the coast and into the mountains for two nights.", m:"akak",
       imgs:[{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Mt_Myoko_-_panoramio.jpg?width=700",cap:"Mount Myōkō"},
         {src:"https://www.powderhounds.com/site/DefaultSite/filesystem/images/Japan/MyokoKogen/Overview/01.jpg",cap:"Myōkō Kogen"},
         {src:"https://travel.rakuten.com/contents/sites/contents/files/styles/max_1300x1300/public/2023-11/ski-resort-myoko-kogen_7.jpg?itok=pXUpvsmv",cap:"Myōkō Kogen ski resort"}] },
-    { t:"19:00", n:"Dinner", meal:true, p:"Cook at the house — Niigata rice and vegetables from the local michi-no-eki." }
+    { t:"15:00", n:"Arrive at the Myōkō house", p:"Check in at 170㎡ Myōkō House.", m:"akak" },
+    { t:"16:00", n:"Grocery shopping in Myōkō", p:"Buy ingredients for cooking at the house." },
+    { t:"17:30", n:"Back at the house", p:"Prep for dinner." },
+    { t:"18:30", n:"Cook and eat dinner together", meal:true, p:"Cook at the house — Niigata rice and vegetables from the local michi-no-eki." }
   ],
   opt:[]
 },
