@@ -899,13 +899,15 @@ const DAYS = [
   opt:[]
 },
 {
-  num:"10", date:"7 Mar · Sun", title:"Kawagoe morning, fly home", temp:{hi:13, lo:3},
+  num:"10", date:"7 Mar · Sun", title:"Kawagoe, then fly home", temp:{hi:13, lo:3},
   stay:null, route:["kawagoe","nrt"],
   stops:[
-    { t:"09:00", n:"Last morning in Kawagoe", p:"Kita-in Temple's 500 rakan statues, or another pass along Kurazukuri Street — checkout is 11:00, strictly." },
-    { t:"11:00", n:"East to Narita", p:"Under two hours on the Ken-O Expressway, skirting round Tokyo." },
-    { t:"13:30", n:"Drop the rental car", p:"Return desk at Narita, then time to spare before the flight — Naritasan Shinshoji Temple is an easy option if there's energy left.", m:"nrt" },
-    { t:"18:55", n:"NH805 — wheels up", p:"Ten days, six prefectures, a great deal of snow." }
+    { t:"08:00", n:"Breakfast", meal:true, p:"Breakfast, then check out." },
+    { t:"09:00", n:"Drive to AEON Mall Narita", p:"Leave Kawagoe at 9:00. About 2 hours on the Ken-O Expressway, skirting round Tokyo.", q:"AEON Mall Narita" },
+    { t:"11:00", n:"Lunch at AEON Mall Narita", meal:true, p:"Arrive at 11:00.", q:"AEON Mall Narita" },
+    { t:"13:30", n:"Refuel and return the rental cars", p:"Drive to the car rental office and return the car at 13:30.", m:"nrt" },
+    { t:"14:30", n:"Narita Airport", p:"Check in, security, souvenirs.", m:"nrt" },
+    { t:"17:00", n:"Flight home", p:"Ten days and a great deal of snow." }
   ],
   opt:[]
 }
