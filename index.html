@@ -799,13 +799,20 @@ const DAYS = [
   num:"05", date:"2 Mar · Tue", title:"Ski day: Itoigawa Seaside Valley", temp:{hi:7, lo:-1},
   stay:"Asahi House", route:["asahi","ssv","asahi"],
   stops:[
-    { t:"09:00", n:"Itoigawa Seaside Valley", p:"A small local hill with a single long lift, reliable powder, and the Sea of Japan below you on a clear run.", m:"ssv",
+    { t:"07:00", n:"Breakfast, gear up", meal:true, p:"Breakfast, then gear up for the day." },
+    { t:"08:00", n:"Drive to Itoigawa Seaside Valley", p:"About 45 minutes. Rent gear and buy lift tickets." },
+    { t:"09:00", n:"Itoigawa Seaside Valley", p:"A small local hill with a single long lift, reliable powder, and the Sea of Japan below you on a clear run. Tateyama Sanroku is the named alternative.", m:"ssv",
       imgs:[{src:"https://www.yukiguni-journey.jp/wp-content/uploads/2021/12/01.jpg",cap:"Itoigawa Seaside Valley"}] },
-    { t:"12:30", n:"Lunch", meal:true, p:"Lodge curry rice or ramen at the resort restaurant." },
-    { t:"16:30", n:"Back to Asahi", p:"Second night on the coast." },
-    { t:"19:00", n:"Dinner", meal:true, p:"Home-style cooking, or more coastal seafood." }
+    { t:"12:30", n:"Lunch at the resort", meal:true, p:"Lodge curry rice or ramen at the resort restaurant." },
+    { t:"13:30", n:"Ski / snowboard", p:"Afternoon on the slopes." },
+    { t:"16:00", n:"Return gear and drive back", p:"Return the rental gear, then about 45 minutes back to Asahi." },
+    { t:"17:00", n:"Back at the accommodation", p:"Onsen and rest.", m:"asahi" },
+    { t:"18:30", n:"Dinner", meal:true, p:"Home-style cooking, or more coastal seafood." }
   ],
-  opt:[{ n:"Fossa Magna Museum, Itoigawa", p:"Geology museum built around the region's jade. A good non-ski afternoon." }]
+  opt:[
+    { n:"Fossa Magna Museum, Itoigawa", p:"Geology museum built around the region's jade. A good non-ski afternoon." },
+    { n:"Tateyama Sanroku", q:"Tateyama Sanroku Ski Area", p:"The timetable names it as the alternative to Seaside Valley for the ski day." }
+  ]
 },
 {
   num:"06", date:"3 Mar · Wed", title:"Along the coast, then up to Myōkō", temp:{hi:6, lo:-3},
