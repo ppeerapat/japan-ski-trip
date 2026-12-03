@@ -622,6 +622,8 @@ const P = {
   jigo:  { n:"Jigokudani Monkey Park",      lat:36.732686, lng:138.462136, pid:"ChIJzyCiTOzzHWARH9aN73OLTfY" },
   /* approximate coordinates, no place id */
   vis:   { n:"Hotel Vischio Toyama",       lat:36.7005,   lng:137.2130 },
+  obuse:  { n:"Obuse",        lat:36.6970, lng:138.3070 },
+  bessho: { n:"Bessho Onsen", lat:36.3600, lng:138.1850 },
   kawagoe: { n:"Kawagoe", lat:35.923476, lng:139.483335, pid:"ChIJrbCsQWHaGGARYf8yVWFvO7k" }
 };
 
@@ -687,6 +689,7 @@ const STAYS = {
   "170㎡ Myōkō House": { price:2464.98, nights:2, meals:null,
     ci:"15:00", co:"10:00", assumed:true,
     link:"https://www.airbnb.com/l/j3TyuFVd", q:"Akakura Onsen Myoko" },
+  "Nakamatsuya Ryokan, Bessho Onsen": { price:2940.00, nights:1, meals:"Dinner and breakfast", ci:"15:00", co:"10:00", assumed:true, link:null, q:"Nakamatsuya Ryokan Bessho Onsen" },
   "Kawagoe Koedo Stay": { price:1500.00, nights:1, meals:null,
     ci:"16:00", co:"11:00", assumed:true,
     link:"https://www.airbnb.com/rooms/45960137", pkey:"kawagoe", q:"Kawagoe Koedo Airbnb" }
@@ -857,19 +860,24 @@ const DAYS = [
   ]
 },
 {
-  num:"08", date:"5 Mar · Fri", title:"A second day in Myōkō", temp:{hi:8, lo:-2},
-  stay:"170㎡ Myōkō House", route:[],
+  num:"08", date:"5 Mar · Fri", title:"Snow monkeys, Obuse, and a ryokan night", temp:{hi:8, lo:-2},
+  stay:"Nakamatsuya Ryokan, Bessho Onsen", route:["akak","jigo","obuse","bessho"],
+  /* estimate from the timetable's drive times (about 2h45) at the page's 65 km/h average */
+  roadKm:180,
+  ciBefore:"Arrive at Bessho Onsen",
   stops:[
-    { t:"08:30", n:"Myōkō Suginohara instead", p:"Fifteen minutes south of Akakura. One gondola, almost no lift queues, and an 8.5 km top-to-bottom run — the longest in Japan.", m:"sugi",
-      imgs:[{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Myoko_Suginohara_Ski_Resort_-_Jan_13,_2014_%281%29.jpg?width=500",cap:"Myōkō Suginohara, January"}] },
-    { t:"12:30", n:"Lunch", meal:true, p:"On the mountain, or back in Akakura village." },
-    { t:"15:30", n:"Onsen and a slow afternoon", p:"No packing today — a last easy soak and a wander round the village before the long drive east tomorrow.", m:"akak" },
-    { t:"19:00", n:"Dinner", meal:true, p:"Home cooking at the house, or a local izakaya for a last night out in Myōkō." }
+    { t:"08:00", n:"Breakfast", meal:true, p:"Breakfast at the house, then pack up and load the car." },
+    { t:"09:00", n:"Drive to Jigokudani", p:"About 1.25 hours. The direct mountain road is shut in winter, so it's a loop round on the Jōshin-etsu expressway via Shinshū-Nakano." },
+    { t:"10:30", n:"Jigokudani Monkey Park", p:"Wild macaques in their own hot spring. Winter hours are 9:00 to 16:00. It's a 1.6 km walk in from the car park — packed snow and ice the whole way, so bring grips.", m:"jigo",
+      imgs:[{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Snow_Monkeys,_Nagano,_Japan.JPG?width=700",cap:"Jigokudani Monkey Park"}] },
+    { t:"12:30", n:"Lunch in Yamanouchi / Yudanaka", meal:true, p:"Nagano soba around Yudanaka." },
+    { t:"13:30", n:"Drive to Obuse", p:"About 30 minutes." },
+    { t:"14:30", n:"Obuse", p:"Hokusai Museum, chestnut sweets, old streets.", m:"obuse" },
+    { t:"16:30", n:"Drive to Bessho Onsen", p:"About 1 hour." },
+    { t:"17:30", n:"Arrive at Bessho Onsen", p:"Check in at Ryokan Nakamatsuya.", m:"bessho" },
+    { t:"18:30", n:"Dinner and onsen", meal:true, p:"Dinner at the ryokan, then the onsen." }
   ],
-  opt:[
-    { n:"Back to Akakura instead", p:"Familiar terrain from day one — same lift pass, no need to relearn the mountain, and a good pick if anyone's still working up to the steeper runs.", m:"akski" },
-    { n:"Skip the skiing entirely", p:"A full slow day of onsen-hopping and cafés around Myōkō village instead." }
-  ]
+  opt:[]
 },
 {
   num:"09", date:"6 Mar · Sat", title:"Myōkō to Kawagoe, via the snow monkeys", temp:{hi:11, lo:1},
@@ -1096,7 +1104,7 @@ DAYS.forEach((d, i) => {
   });
 
   /* markers — dedupe, note which are overnight stops */
-  const sleepKeys = new Set(['sanm','vis','kansui','asahi','akak','kawagoe','nrt']);
+  const sleepKeys = new Set(['sanm','vis','kansui','asahi','akak','kawagoe','nrt','bessho']);
   const seen = new Set();
   DAYS.forEach(d=>d.route.forEach(k=>{
     if(seen.has(k)) return;
