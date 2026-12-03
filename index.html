@@ -403,9 +403,9 @@
     <div class="hero-facts">
       <div><span class="n" id="fDays">10</span><span class="l">Days</span></div>
       <div><span class="n">7</span><span class="l">Prefectures</span></div>
-      <div><span class="n" id="fNights">9</span><span class="l">Nights · 8 Beds</span></div>
+      <div><span class="n" id="fNights">9</span><span class="l">Nights · 12 Beds</span></div>
       <div><span class="n" id="fKm">—</span><span class="l">km Driving, est.</span></div>
-      <div><span class="n">8</span><span class="l">Travellers</span></div>
+      <div><span class="n">12</span><span class="l">Travellers</span></div>
     </div>
   </div>
 </header>
@@ -546,13 +546,13 @@
           <span class="k">Travellers</span>
           <div class="step">
             <button type="button" id="pplDown" aria-label="Fewer travellers">−</button>
-            <span class="val mono" id="pplVal">8</span>
+            <span class="val mono" id="pplVal">12</span>
             <button type="button" id="pplUp" aria-label="More travellers">+</button>
           </div>
           <span class="k">Of those, skiing</span>
           <div class="step">
             <button type="button" id="skiDown" aria-label="Fewer skiers">−</button>
-            <span class="val mono" id="skiVal">8</span>
+            <span class="val mono" id="skiVal">12</span>
             <button type="button" id="skiUp" aria-label="More skiers">+</button>
           </div>
         </div>
@@ -673,13 +673,14 @@ function legStats(keys, overrideKm){
 /* ci / co: NONE of these are confirmed. They are the standard defaults for each
    property type in Japan. Verify against your booking and correct here. */
 const STAYS = {
-  /* price = per person for the whole booking, from the Accommodation tab of the
-     "Finalized Ski Trip" sheet (booking total ÷ guests on that booking) */
-  "Showa A, Takayama": { price:3374.18, nights:2, meals:null,
+  /* price = per person for the whole booking: booking total in THB from the Accommodation
+     tab of the "Finalized Ski Trip" sheet ÷ 12 travellers. The six add up to 12,494.57,
+     the per-person accommodation figure on the sheet's Cost tab. */
+  "Showa A, Takayama": { price:3093.00, nights:2, meals:null,
     ci:"15:00", co:"10:00", assumed:true,
     link:"https://www.airbnb.com/l/cDVDJiqv",
     q:"Takayama, Gifu" },
-  "Hotel Vischio Toyama by Granvia": { price:1719.48, nights:1, meals:null,
+  "Hotel Vischio Toyama by Granvia": { price:1576.19, nights:1, meals:null,
     ci:"15:00", co:"10:00", assumed:true,
     link:null, q:"Hotel Vischio Toyama by Granvia" },
   "Asahi House": { price:1870.08, nights:2, meals:null,
@@ -689,8 +690,8 @@ const STAYS = {
   "170㎡ Myōkō House": { price:2464.98, nights:2, meals:null,
     ci:"15:00", co:"10:00", assumed:true,
     link:"https://www.airbnb.com/l/j3TyuFVd", q:"Akakura Onsen Myoko" },
-  "Nakamatsuya Ryokan, Bessho Onsen": { price:2940.00, nights:1, meals:"Dinner and breakfast", ci:"15:00", co:"10:00", assumed:true, link:null, q:"Nakamatsuya Ryokan Bessho Onsen" },
-  "Yasuragi Kawagoe": { price:867.62, nights:1, meals:null,
+  "Nakamatsuya Ryokan, Bessho Onsen": { price:2695.00, nights:1, meals:"Dinner and breakfast", ci:"15:00", co:"10:00", assumed:true, link:null, q:"Nakamatsuya Ryokan Bessho Onsen" },
+  "Yasuragi Kawagoe": { price:795.32, nights:1, meals:null,
     ci:"15:00", co:"11:00", assumed:true,
     link:null, pkey:"kawagoe", q:"Yasuragi Kawagoe" }
 };
@@ -1192,26 +1193,26 @@ const SKI_DAYS  = 2;
    per:  'person' = each traveller pays it | 'group' = split across the group
    unit: 'total'  = the figure is the whole cost | 'day' = figure is per day, ×mult */
 const DEFAULTS = [
-  { id:'flight', nm:'Flights',       sb:'ANA, Bangkok ⇄ Tokyo Narita, economy, return',
-    v:19000, per:'person', unit:'total', mult:1 },
+  { id:'flight', nm:'Flights',       sb:'Bangkok ⇄ Tokyo Narita, economy, return',
+    v:18000, per:'person', unit:'total', mult:1 },
   { id:'accom',  nm:'Accommodation', sb:'6 bookings, 9 nights, already priced per person',
     v:Math.round(ACCOM), per:'person', unit:'total', mult:1 },
-  { id:'car',    nm:'Car rental',    sb:'10-day, 2 minivans, winter tyres',
-    v:60000, per:'group', unit:'total', mult:1 },
+  { id:'car',    nm:'Car rental',    sb:'10-day, 2 Alphards, winter tyres',
+    v:70000, per:'group', unit:'total', mult:1 },
   { id:'fuel',   nm:'Fuel & tolls',  sb:'Full loop, 2 cars, expressway tolls included',
     v:14352, per:'group', unit:'total', mult:1 },
   { id:'ski',    nm:'Ski rental',    sb:`Gear and lift pass — Seaside Valley (D5) and Akakura (D7)`,
-    v:2460, per:'person', unit:'day', mult:SKI_DAYS, skiOnly:true },
+    v:2500, per:'person', unit:'day', mult:SKI_DAYS, skiOnly:true },
   { id:'food',   nm:'Food & drink',  sb:'Casual to mid-range, two ryokan meals already included',
     v:720, per:'person', unit:'day', mult:TRIP_DAYS }
 ];
 
-let state, ppl = 8, skiers = 8;
+let state, ppl = 12, skiers = 12;
 
 function resetState(){
   state = {};
   DEFAULTS.forEach(l => state[l.id] = l.v);
-  ppl = 8; skiers = 8;
+  ppl = 12; skiers = 12;
 }
 
 function fmt(n){ return '฿' + Math.round(n).toLocaleString('en-US'); }
