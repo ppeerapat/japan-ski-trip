@@ -402,7 +402,7 @@
       quiet ski fields, and a valley of bathing monkeys.</p>
     <div class="hero-facts">
       <div><span class="n" id="fDays">10</span><span class="l">Days</span></div>
-      <div><span class="n">6</span><span class="l">Prefectures</span></div>
+      <div><span class="n">7</span><span class="l">Prefectures</span></div>
       <div><span class="n" id="fNights">9</span><span class="l">Nights · 8 Beds</span></div>
       <div><span class="n" id="fKm">—</span><span class="l">km Driving, est.</span></div>
       <div><span class="n">8</span><span class="l">Travellers</span></div>
@@ -417,7 +417,7 @@
       <div class="eyebrow">The Route</div>
       <h2>One long loop, anticlockwise</h2>
       <p>Narita across to the Hida mountains, down to the Toyama Bay coast, east along the
-        Sea of Japan, up into Myōkō for three nights, then a last stop in Kawagoe before
+        Sea of Japan, up into Myōkō for two nights, a ryokan night in Bessho Onsen, then a last stop in Kawagoe before
         the flight home. Tap a leg to trace it.</p>
     </div>
     <div class="map-layout">
@@ -1142,8 +1142,8 @@ DAYS.forEach((d, i) => {
   const restDays = DAYS.length - DAYS.filter(d=>d._drive).length;
   document.getElementById('legNote').textContent =
     `≈ ${totalKm.toLocaleString()} km total, spread over ${DAYS.length - restDays} driving days. `
-    + `Days 4 and 9 are the heavy ones — Day 9 alone is more than a third of the trip's distance, `
-    + `and sunset in early March is around 17:45.`;
+    + `Day 1 is the heavy one — nearly a third of the trip's distance in a single day — `
+    + `then Days 8 and 9 at roughly 175 km each. Sunset in early March is around 17:45.`;
   document.getElementById('fKm').textContent = Math.round(totalKm/10)*10;
 
   function goDay(num){
@@ -1194,7 +1194,7 @@ const SKI_DAYS  = 2;
 const DEFAULTS = [
   { id:'flight', nm:'Flights',       sb:'ANA, Bangkok ⇄ Tokyo Narita, economy, return',
     v:19000, per:'person', unit:'total', mult:1 },
-  { id:'accom',  nm:'Accommodation', sb:'5 bookings, 9 nights, already priced per person',
+  { id:'accom',  nm:'Accommodation', sb:'6 bookings, 9 nights, already priced per person',
     v:Math.round(ACCOM), per:'person', unit:'total', mult:1 },
   { id:'car',    nm:'Car rental',    sb:'10-day, 2 minivans, winter tyres',
     v:60000, per:'group', unit:'total', mult:1 },
