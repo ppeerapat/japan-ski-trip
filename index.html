@@ -499,7 +499,7 @@
         <div class="pk-eyebrow">Feet</div>
         <h4>Footwear</h4>
         <ul>
-          <li><svg class="pk-ic"><use href="#ic-boot"/></svg><span class="pk-name">Waterproof snow boots, real tread — Jigokudani and Ainokura get icy</span><span class="pk-qty">×1</span></li>
+          <li><svg class="pk-ic"><use href="#ic-boot"/></svg><span class="pk-name">Waterproof snow boots, real tread — Shirakawa-gō and Jigokudani get icy</span><span class="pk-qty">×1</span></li>
           <li><svg class="pk-ic"><use href="#ic-shoe"/></svg><span class="pk-name">Slip-on shoes, for ryokan and house stays</span><span class="pk-qty">×1</span></li>
           <li><svg class="pk-ic"><use href="#ic-warmer"/></svg><span class="pk-name">Toe warmers, for the coldest walking days</span><span class="pk-qty opt">as needed</span></li>
         </ul>
@@ -620,6 +620,8 @@ const P = {
   akski: { n:"Akakura Onsen Ski Area",      lat:36.890901, lng:138.176707, pid:"ChIJtX3mXOw99l8RnkTL9LS2KEQ" },
   sugi:  { n:"Myōkō Suginohara Ski Resort", lat:36.856923, lng:138.155070, pid:"ChIJJ8D2Bo489l8R65pouJE5Z2Q" },
   jigo:  { n:"Jigokudani Monkey Park",      lat:36.732686, lng:138.462136, pid:"ChIJzyCiTOzzHWARH9aN73OLTfY" },
+  /* approximate coordinates, no place id */
+  vis:   { n:"Hotel Vischio Toyama",       lat:36.7005,   lng:137.2130 },
   kawagoe: { n:"Kawagoe", lat:35.923476, lng:139.483335, pid:"ChIJrbCsQWHaGGARYf8yVWFvO7k" }
 };
 
@@ -675,10 +677,9 @@ const STAYS = {
     ci:"15:00", co:"10:00", assumed:true,
     link:"https://www.airbnb.com/l/cDVDJiqv",
     q:"Takayama, Gifu" },
-  "Super Hotel Toyama Premier": { price:1700.00, nights:1, meals:"Breakfast",
+  "Hotel Vischio Toyama by Granvia": { price:1719.48, nights:1, meals:null,
     ci:"15:00", co:"10:00", assumed:true,
-    link:"https://www.toyamashi-kankoukyoukai.jp/en/stay/super-hotel-premier-toyama-castle-park-front/",
-    q:"Super Hotel Premier Toyama Castle Park Front" },
+    link:null, q:"Hotel Vischio Toyama by Granvia" },
   "Ocean View House, Asahi": { price:2000.00, nights:2, meals:null,
     ci:"16:00", co:"10:00", assumed:true,
     link:"https://www.airbnb.com/rooms/1334443653214454778",
@@ -743,24 +744,30 @@ const DAYS = [
   ]
 },
 {
-  num:"03", date:"28 Feb · Sun", title:"Shirakawa-gō, Ainokura, Toyama", temp:{hi:7, lo:-3},
-  stay:"Super Hotel Toyama Premier", route:["sanm","ogi","aino","kansui"],
+  num:"03", date:"28 Feb · Sun", title:"Shirakawa-gō, then down to Toyama", temp:{hi:7, lo:-3},
+  stay:"Hotel Vischio Toyama by Granvia", route:["sanm","ogi","vis"], ciBefore:"Arrive in Toyama",
   stops:[
-    { t:"09:00", n:"Ogimachi, Shirakawa-gō", p:"The largest surviving cluster of gasshō-zukuri thatched farmhouses in Japan.", m:"ogi",
+    { t:"08:00", n:"Breakfast", meal:true, p:"At the house, then load the cars." },
+    { t:"09:00", n:"Drive to Shirakawa-gō", p:"About an hour north-west over the Hida mountains." },
+    { t:"10:00", n:"Ogimachi, Shirakawa-gō", p:"The largest surviving cluster of gasshō-zukuri thatched farmhouses in Japan, with lunch in the village — gohei-mochi grilled rice skewers, or soba. It's icy underfoot, so wear grippy boots.", m:"ogi",
       imgs:[{src:"https://res.cloudinary.com/jnto/image/upload/w_2064,h_1300,f_auto,fl_lossy,q_auto,c_fill,q_auto/v1/media/filer_public/71/e3/71e3f255-e44c-46a5-a330-1c19359ae1f9/shirakawa-go-kv_wh9o1w",cap:"Shirakawa-gō"},
         {src:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqH0iLJN2Ae4-382vsCoyB5M5-ZcBPPirByPzAsLBdusoYUIPmNDoVnUTs&s=10",cap:"Shirakawa-gō"},
         {src:"https://visitkanazawa.jp/lsc/upfile/articleDetail/0000/1616/1616_1_xl.jpg",cap:"Shirakawa-gō"},
         {src:"https://hida.travel/img/blogs/photos/sc-size5/bNsuNReUQDiHZE8uaphu7q36OgH9YcUb5foF0s2U-1224x.png",cap:"Shirakawa-gō"},
         {src:"https://theportablewife.com/wp-content/uploads/shirakawago-day-trip-itinerary-featured.jpg",cap:"Shirakawa-gō"}] },
-    { t:"12:00", n:"Lunch", meal:true, p:"Gohei-mochi grilled rice skewers, or soba near Ogimachi." },
-    { t:"13:30", n:"Ainokura, Gokayama", p:"Same architecture, a fraction of the crowds.", m:"aino",
-      imgs:[{src:"https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Ainokura,_Gokayama,_Nanto,_Toyama_in_a_snowy_day_1.JPG?width=700",cap:"Ainokura on a snowy day"}] },
-    { t:"16:00", n:"Kansui Park, Toyama", p:"Evening walk along the Fugan Canal.", m:"kansui",
-      imgs:[{src:"https://www.toyamashi-kankoukyoukai.jp/wp-content/uploads/2026/03/img_69afaf6dcc73e6.79149567-1024x683.jpg",cap:"Kansui Park, Toyama"},
-        {src:"https://i0.wp.com/chloestravelogue.com/wp-content/uploads/2018/11/Toyama-Starbucks-2-1.jpg?resize=900%2C675&ssl=1",cap:"Starbucks Kansui Park, Toyama"}] },
+    { t:"14:30", n:"Parking", p:"Back to the cars at the village lot." },
+    { t:"15:00", n:"Drive to Toyama", p:"Roughly an hour and a half to two hours, down out of the mountains to the coast side." },
+    { t:"17:30", n:"Arrive in Toyama", p:"Check in at Hotel Vischio Toyama by Granvia.", m:"vis" },
+    { t:"18:00", n:"Parking", p:"Park the cars for the night." },
     { t:"19:00", n:"Dinner", meal:true, p:"Shiroebi white-shrimp sushi, or a bowl of Toyama black ramen." }
   ],
-  opt:[{ n:"Gokayama washi papermaking", p:"Hands-on traditional papermaking workshop a few minutes from Ainokura." }]
+  opt:[
+    { n:"Ainokura, Gokayama", p:"Same architecture as Shirakawa-gō, a fraction of the crowds.", m:"aino",
+      imgs:[{src:"https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Ainokura,_Gokayama,_Nanto,_Toyama_in_a_snowy_day_1.JPG?width=700",cap:"Ainokura on a snowy day"}] },
+    { n:"Kansui Park, Toyama", p:"Evening walk along the Fugan Canal, not far from the station.", m:"kansui",
+      imgs:[{src:"https://www.toyamashi-kankoukyoukai.jp/wp-content/uploads/2026/03/img_69afaf6dcc73e6.79149567-1024x683.jpg",cap:"Kansui Park, Toyama"},
+        {src:"https://i0.wp.com/chloestravelogue.com/wp-content/uploads/2018/11/Toyama-Starbucks-2-1.jpg?resize=900%2C675&ssl=1",cap:"Starbucks Kansui Park, Toyama"}] }
+  ]
 },
 {
   num:"04", date:"1 Mar · Mon", title:"The coast day: Amaharashi to Asahi", temp:{hi:9, lo:0},
@@ -1074,7 +1081,7 @@ DAYS.forEach((d, i) => {
   });
 
   /* markers — dedupe, note which are overnight stops */
-  const sleepKeys = new Set(['sanm','kansui','asahi','akak','kawagoe','nrt']);
+  const sleepKeys = new Set(['sanm','vis','kansui','asahi','akak','kawagoe','nrt']);
   const seen = new Set();
   DAYS.forEach(d=>d.route.forEach(k=>{
     if(seen.has(k)) return;
