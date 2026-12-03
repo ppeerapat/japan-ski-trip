@@ -669,10 +669,12 @@ function legStats(keys, overrideKm){
 /* ci / co: NONE of these are confirmed. They are the standard defaults for each
    property type in Japan. Verify against your booking and correct here. */
 const STAYS = {
-  "Hidasumika Machiya Sakurayama": { price:3750.00, nights:2, meals:null,
+  /* price = per person for the whole booking, from the Accommodation tab of the
+     "Finalized Ski Trip" sheet (booking total ÷ guests on that booking) */
+  "Showa A, Takayama": { price:3374.18, nights:2, meals:null,
     ci:"15:00", co:"10:00", assumed:true,
-    link:"https://www.booking.com/hotel/jp/hidasumika-machiya-sakurayama.en-gb.html",
-    q:"Hidasumika Machiya Sakurayama Takayama" },
+    link:"https://www.airbnb.com/l/cDVDJiqv",
+    q:"Takayama, Gifu" },
   "Super Hotel Toyama Premier": { price:1700.00, nights:1, meals:"Breakfast",
     ci:"15:00", co:"10:00", assumed:true,
     link:"https://www.toyamashi-kankoukyoukai.jp/en/stay/super-hotel-premier-toyama-castle-park-front/",
@@ -697,23 +699,27 @@ const STAYS = {
 const DAYS = [
 {
   num:"01", date:"26 Feb · Fri", title:"Arrive Narita, the long drive to Takayama", temp:{hi:8, lo:-2},
-  stay:"Hidasumika Machiya Sakurayama", route:["nrt","sanm"], ciBefore:"Takayama Old Town",
+  stay:"Showa A, Takayama", route:["nrt","sanm"], ciBefore:"Arrive in Takayama",
+  heavy:true,
+  /* straight-line distance badly underestimates this one: the road goes west round
+     Tokyo on the Ken-O / Chūō and then up through the Alps. ~430 km is an estimate. */
+  roadKm:430,
   stops:[
-    { t:"08:05", n:"Land at Narita (NH808)", p:"Clear customs, pick up the rental car, then the long push west.", m:"nrt" },
-    { t:"09:30", n:"On the road to Takayama", p:"It's a big first day — roughly six hours, mostly the Ken-O and Chuo expressways skirting Tokyo before turning north into Gifu." },
-    { t:"12:00", n:"Lunch", meal:true, p:"A service-area stop en route; save the real Hida beef curry for tonight." },
-    { t:"16:30", n:"Takayama Old Town", p:"Edo-period lanes, sake breweries, an evening walk before the cold sets in.", m:"sanm",
-      imgs:[{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Takayama%27s_Early_Winter_Welcome_%28NE%29.jpg?width=700",cap:"Takayama Old Town in early winter"},
-        {src:"https://cdn.visitgifu.com/wp/2020/03/7008d718-pagemain_pc_m_traveltogifu.jpg",cap:"Takayama Old Town"},
-        {src:"https://cdn.visitgifu.com/wp/2020/03/869e29b5-20180907takayama_sannomachi2-1290x793.jpg",cap:"Sanmachi Suji street"},
-        {src:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZo64Zz9bmr2J7l2VuabvauNOt-v17EJKib8DReOlGlZAUAE3GSpi2HgA&s=10",cap:"Takayama Old Town"}] },
-    { t:"19:00", n:"Dinner", meal:true, p:"Hida beef yakiniku, or a sansai mountain-vegetable set." }
+    { t:"08:00", n:"Land at Narita, collect the rental cars", p:"Clear customs and pick up the cars, then the long push west.", m:"nrt" },
+    { t:"10:00", n:"Stop 1: Autobacs Narita", p:"First stop of the day, before the expressway.", q:"Autobacs Narita" },
+    { t:"11:00", n:"Drive toward Takayama on the Chūō Expressway", p:"Roughly two hours to the first service-area break." },
+    { t:"13:00", n:"Stop 2: EXPASA Dangozaka", p:"Outbound service area on the Chūō Expressway — a proper break.", q:"EXPASA Dangozaka Service Area outbound" },
+    { t:"14:00", n:"Drive on (~1 h)", p:"Back on the Chūō, heading into Nagano." },
+    { t:"15:00", n:"Stop 3: Suwako Service Area", p:"Northbound side. Break and snacks.", q:"Suwako Service Area Chuo Expressway" },
+    { t:"16:00", n:"Suwako to Takayama", p:"About two and a half hours. Sunset is around 17:45, so the last stretch into the Hida mountains is in the dark." },
+    { t:"18:30", n:"Arrive in Takayama", p:"Check in and rest.", m:"sanm" },
+    { t:"19:30", n:"Dinner in Takayama", meal:true, p:"Hida beef yakiniku, or a sansai mountain-vegetable set." }
   ],
-  opt:[{ n:"Sanmachi sake brewery tasting", p:"Several old breweries in the old town pour tastings into the early evening." }]
+  opt:[]
 },
 {
   num:"02", date:"27 Feb · Sat", title:"Takayama, on foot", temp:{hi:6, lo:-4},
-  stay:"Hidasumika Machiya Sakurayama", route:[],
+  stay:"Showa A, Takayama", route:[],
   stops:[
     { t:"09:00", n:"Miyagawa Morning Market", p:"Riverside stalls — pickles, local produce, crafts. Winds down around noon, so it has to be the morning.", q:"Miyagawa Morning Market Takayama",
       imgs:[{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Miyagawa_Morning_Market_20150123.JPG?width=700",cap:"Miyagawa Morning Market, winter"},
