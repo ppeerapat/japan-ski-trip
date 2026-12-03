@@ -690,9 +690,9 @@ const STAYS = {
     ci:"15:00", co:"10:00", assumed:true,
     link:"https://www.airbnb.com/l/j3TyuFVd", q:"Akakura Onsen Myoko" },
   "Nakamatsuya Ryokan, Bessho Onsen": { price:2940.00, nights:1, meals:"Dinner and breakfast", ci:"15:00", co:"10:00", assumed:true, link:null, q:"Nakamatsuya Ryokan Bessho Onsen" },
-  "Kawagoe Koedo Stay": { price:1500.00, nights:1, meals:null,
-    ci:"16:00", co:"11:00", assumed:true,
-    link:"https://www.airbnb.com/rooms/45960137", pkey:"kawagoe", q:"Kawagoe Koedo Airbnb" }
+  "Yasuragi Kawagoe": { price:867.62, nights:1, meals:null,
+    ci:"15:00", co:"11:00", assumed:true,
+    link:null, pkey:"kawagoe", q:"Yasuragi Kawagoe" }
 };
 
 /* ============================================================
@@ -880,23 +880,23 @@ const DAYS = [
   opt:[]
 },
 {
-  num:"09", date:"6 Mar · Sat", title:"Myōkō to Kawagoe, via the snow monkeys", temp:{hi:11, lo:1},
-  stay:"Kawagoe Koedo Stay", route:["akak","jigo","kawagoe"],
-  heavy:true,
+  num:"09", date:"6 Mar · Sat", title:"Bessho Onsen to Kawagoe", temp:{hi:11, lo:1},
+  stay:"Yasuragi Kawagoe", route:["bessho","kawagoe"],
+  heavy:true, ciBefore:"Arrive in Kawagoe",
   stops:[
-    { t:"08:00", n:"Leave the Myōkō house", p:"Check out and head south. The direct mountain road is shut in winter, so it's a loop round on the Jōshin-etsu expressway via Shinshū-Nakano — closer to forty minutes than the map suggests.", m:"akak" },
-    { t:"09:00", n:"Jigokudani Monkey Park", p:"Wild macaques in their own hot spring. It's a 1.6 km walk in from the car park — packed snow and ice the whole way, so bring grips.", m:"jigo",
-      imgs:[{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Snow_Monkeys,_Nagano,_Japan.JPG?width=700",cap:"Jigokudani Monkey Park"}] },
-    { t:"12:30", n:"Lunch", meal:true, p:"Nagano soba around Yudanaka, five minutes back down the hill from the park." },
-    { t:"14:00", n:"East to Kawagoe", p:"The longest single drive of the trip — down out of the mountains and across to Saitama, mostly on the Jōshin-etsu and Kan-etsu expressways.", m:"kawagoe" },
-    { t:"17:00", n:"Check in, Koedo Kawagoe", p:"An 11-minute walk from the station, in the thick of the old warehouse town — good access for the evening on foot.",
-      imgs:[{src:"https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6NDU5NjAxMzc%3D/original/a38ccfc0-0a1a-4e6f-8a26-b4cea98c879f.jpeg",cap:"The Kawagoe stay"}] },
-    { t:"18:30", n:"Toki no Kane and Kurazukuri Street", p:"Kawagoe's lantern-lit warehouse district — the bell tower rings on the hour, and Kashiya Yokocho's candy alley is a few steps off the main street.",
+    { t:"07:30", n:"Breakfast at the ryokan", meal:true, p:"Breakfast at the ryokan, then check out." },
+    { t:"08:30", n:"Kitamuki Kannon temple", q:"Kitamuki Kannon Bessho Onsen", p:"Views over the Shioda plain." },
+    { t:"09:30", n:"Anraku-ji", q:"Anraku-ji Bessho Onsen", p:"Octagonal pagoda. The steep wooded path may be icy." },
+    { t:"10:30", n:"Leave Bessho Onsen", p:"Drive toward Kawagoe." },
+    { t:"12:30", n:"Lunch on the way", meal:true, p:"Lunch on the way to Kawagoe." },
+    { t:"13:30", n:"Drive to Kawagoe", p:"About 1.5 hours.", m:"kawagoe" },
+    { t:"15:00", n:"Arrive in Kawagoe", p:"Check in at Yasuragi Kawagoe." },
+    { t:"15:30", n:"Kashiya Yokocho (Candy Alley)", q:"Kashiya Yokocho Kawagoe", p:"Old-fashioned sweet shops making treats by hand, popular since the 1930s. Shops usually close about 17:00. A few steps off Kurazukuri Street, where the Toki no Kane bell tower rings on the hour.",
       imgs:[{src:"https://a3.cdn.japantravel.com/photo/37774-171757/1440x960%21/saitama-warehouse-district-of-kawagoe-171757.webp",cap:"Kurazukuri warehouse street, Kawagoe"},
         {src:"https://a3.cdn.japantravel.com/photo/37774-171758/360x240%21/saitama-warehouse-district-of-kawagoe-171758.webp",cap:"Kawagoe warehouse district"}] },
-    { t:"19:30", n:"Dinner", meal:true, p:"Something local in the old town — a last proper dinner before flying tomorrow." }
+    { t:"18:00", n:"Last dinner together", meal:true, p:"Something local in the old town." }
   ],
-  opt:[{ n:"Kashiya Yokocho", p:"Candy Alley — old-fashioned sweet shops making treats by hand, popular since the 1930s." }]
+  opt:[]
 },
 {
   num:"10", date:"7 Mar · Sun", title:"Kawagoe morning, fly home", temp:{hi:13, lo:3},
